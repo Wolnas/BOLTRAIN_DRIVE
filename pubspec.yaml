@@ -1,0 +1,52 @@
+# ============================================================================
+# BOLTRAIN DRIVE - App del chofer
+# Proyecto académico - INF220 (Estructuras de Datos)
+# Fase 1: captura GPS + envío periódico al backend FastAPI
+# ============================================================================
+name: boltrain_drive
+description: "App del chofer del sistema de tracking de mercancia Boltrain (Bolivia)."
+publish_to: "none"
+
+# Versión de la app (versionName+versionCode para Android)
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- Red ---
+  dio: ^5.4.0                 # Cliente HTTP para el POST a /location
+  web_socket_channel: ^2.4.5 # Canal WebSocket (confirmaciones / estado del server)
+
+  # --- Geolocalización con soporte de background ---
+  geolocator: ^11.0.0        # Lectura de GPS (lat/lng) + permisos de ubicación
+  permission_handler: ^11.3.0 # Solicitud explícita de permisos en runtime
+
+  # --- Persistencia ligera (guardar el chofer_id de la sesión) ---
+  shared_preferences: ^2.2.2
+
+  # --- Tipografía (Poppins / Montserrat desde Google Fonts) ---
+  google_fonts: ^6.2.1
+
+  # --- Reproducción de video para el logo animado (opcional, ver assets/video) ---
+  video_player: ^2.8.6
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_lints: ^3.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+  # Carpetas de recursos.
+  # Coloca aqui el logo estatico (PNG) y/o el video del globo girando (MP4).
+  assets:
+    - assets/images/
+    - assets/video/
