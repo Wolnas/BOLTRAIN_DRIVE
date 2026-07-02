@@ -14,7 +14,7 @@ class ApiConfig {
   /// IP de tu PC en la red local (celular fisico en el MISMO WiFi).
   /// Si cambias de red, actualiza esta IP (mirala con: hostname -I).
   /// Emulador Android en vez de celular fisico: usa '10.0.2.2'.
-  static const String _pcIp = '192.168.100.173';
+  static const String _pcIp = '10.241.185.69';
 
   static String get baseUrl =>
       kIsWeb ? 'http://localhost:$_port' : 'http://$_pcIp:$_port';
